@@ -1,0 +1,851 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>歴史はがし復習</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap">
+<style>
+/* Layout: 紙のプリントをそのまま1枚の「紙面カード」に置き、Material 3 のトップバー・チップ・ボトムナビで包む。
+   Color: M3 ブルー系トーナルパレット。Type: Roboto + Noto Sans JP。 */
+:root{
+  --font:"Roboto","Noto Sans JP","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  --primary:#415F91; --on-primary:#FFFFFF; --primary-container:#D6E3FF; --on-primary-container:#001B3E;
+  --secondary:#565F71; --secondary-container:#DAE2F9; --on-secondary-container:#131C2B;
+  --error:#BA1A1A; --on-error:#FFFFFF; --error-container:#FFDAD6; --on-error-container:#410002;
+  --surface:#F9F9FF; --on-surface:#191C20; --on-surface-variant:#44474E;
+  --sc-lowest:#FFFFFF; --sc-low:#F3F3FA; --sc:#EDEDF4; --sc-high:#E7E8EE; --sc-highest:#E2E2E9;
+  --outline:#74777F; --outline-variant:#C4C6D0;
+  --inverse-surface:#2E3036; --inverse-on-surface:#F0F0F7; --inverse-primary:#AAC7FF;
+  --cover-a:#BDD0F3; --cover-b:#CCDBF7;
+  --shadow:0 1px 3px rgba(0,0,0,.18),0 4px 8px rgba(0,0,0,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --primary:#AAC7FF; --on-primary:#0A305F; --primary-container:#284777; --on-primary-container:#D6E3FF;
+    --secondary:#BEC6DC; --secondary-container:#3E4759; --on-secondary-container:#DAE2F9;
+    --error:#FFB4AB; --on-error:#690005; --error-container:#93000A; --on-error-container:#FFDAD6;
+    --surface:#111318; --on-surface:#E2E2E9; --on-surface-variant:#C4C6D0;
+    --sc-lowest:#0C0E13; --sc-low:#191C20; --sc:#1D2024; --sc-high:#282A2F; --sc-highest:#33353A;
+    --outline:#8E9099; --outline-variant:#44474E;
+    --inverse-surface:#E2E2E9; --inverse-on-surface:#2E3036; --inverse-primary:#415F91;
+    --cover-a:#33507F; --cover-b:#2A4372;
+    --shadow:0 1px 3px rgba(0,0,0,.5);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --primary:#AAC7FF; --on-primary:#0A305F; --primary-container:#284777; --on-primary-container:#D6E3FF;
+  --secondary:#BEC6DC; --secondary-container:#3E4759; --on-secondary-container:#DAE2F9;
+  --error:#FFB4AB; --on-error:#690005; --error-container:#93000A; --on-error-container:#FFDAD6;
+  --surface:#111318; --on-surface:#E2E2E9; --on-surface-variant:#C4C6D0;
+  --sc-lowest:#0C0E13; --sc-low:#191C20; --sc:#1D2024; --sc-high:#282A2F; --sc-highest:#33353A;
+  --outline:#8E9099; --outline-variant:#44474E;
+  --inverse-surface:#E2E2E9; --inverse-on-surface:#2E3036; --inverse-primary:#415F91;
+  --cover-a:#33507F; --cover-b:#2A4372;
+  --shadow:0 1px 3px rgba(0,0,0,.5);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--surface);color:var(--on-surface);font-family:var(--font);font-size:14px;line-height:1.5;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+svg{display:block;fill:currentColor}
+
+/* top app bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;height:64px;display:flex;align-items:center;gap:12px;background:var(--surface);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.bar svg{width:24px;height:24px;color:var(--primary)}
+.bar h1{margin:0;font-size:22px;font-weight:400;line-height:28px}
+.bar .sub{margin-left:auto;font-size:12px;color:var(--on-surface-variant)}
+
+.wrap{max-width:760px;margin:0 auto;padding-block:4px 150px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* chips */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:32px;padding:0 14px;border-radius:8px;border:1px solid var(--outline);background:transparent;color:var(--on-surface-variant);
+  font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:6px}
+.chip svg{width:18px;height:18px}
+.chip[aria-pressed="true"]{background:var(--secondary-container);color:var(--on-secondary-container);border-color:transparent}
+
+/* cards */
+.card{background:var(--sc-low);border-radius:16px;padding:16px;margin-bottom:12px}
+.card h2{margin:0 0 10px;font-size:16px;font-weight:500;line-height:24px}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.cap{font-size:12px;color:var(--on-surface-variant);line-height:16px}
+.seg{display:flex;border:1px solid var(--outline);border-radius:20px;overflow:hidden}
+.seg button{flex:1;min-width:0;height:40px;border:0;border-left:1px solid var(--outline);background:transparent;color:var(--on-surface);font-size:14px;font-weight:500}
+.seg button:first-child{border-left:0}
+.seg button[aria-checked="true"]{background:var(--secondary-container);color:var(--on-secondary-container)}
+.lvdesc{margin:10px 0 0;font-size:14px;color:var(--on-surface)}
+.lvdesc b{color:var(--primary);font-weight:700}
+.prog{height:4px;border-radius:2px;background:var(--sc-highest);overflow:hidden;margin:14px 0 8px}
+.prog i{display:block;height:100%;background:var(--primary);transition:width .3s}
+.stats{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--on-surface-variant);font-variant-numeric:tabular-nums}
+.stats b{color:var(--on-surface);font-weight:500}
+.btn{height:40px;padding:0 20px;border-radius:20px;border:0;font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:8px}
+.btn svg{width:18px;height:18px}
+.btn.tonal{background:var(--secondary-container);color:var(--on-secondary-container)}
+.spacer{flex:1}
+.hint .steps{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.hint li{display:flex;align-items:center;gap:10px;font-size:13px}
+.hint kbd{flex:none;min-width:84px;text-align:center;font:500 12px/1 var(--font);padding:6px 8px;border-radius:8px;background:var(--primary-container);color:var(--on-primary-container)}
+.hint kbd.w{background:var(--error-container);color:var(--on-error-container)}
+.hint .x{margin-left:auto;border:0;background:none;color:var(--on-surface-variant);width:32px;height:32px;border-radius:16px;display:grid;place-items:center}
+.hint .x svg{width:20px;height:20px}
+.hhead{display:flex;align-items:center}
+
+/* the handout sheet */
+.sheet{background:var(--sc-lowest);border:1px solid var(--outline-variant);border-radius:16px;padding:20px 16px 28px}
+.sh-t{margin:0;font-size:12px;letter-spacing:.08em;color:var(--on-surface-variant)}
+.sh-s{margin:2px 0 6px;font-size:20px;font-weight:700;line-height:1.4;text-wrap:balance}
+.sh-u{margin:18px 0 4px;font-size:17px;font-weight:700;color:var(--primary);text-wrap:balance}
+.sh-h{margin:22px 0 6px;font-size:15px;font-weight:700;background:var(--secondary-container);color:var(--on-secondary-container);border-radius:8px;padding:6px 12px}
+.sh-g{margin:14px 0 2px;font-size:15px;font-weight:700}
+.ln{margin:0;font-size:15px;line-height:2.1;text-indent:-1em;padding-left:calc(1em + var(--lv,0) * 1.3em);overflow-wrap:anywhere}
+.ln.lv1{--lv:1}.ln.lv2{--lv:2}
+
+/* hidden term: scratch cover */
+.t{position:relative;display:inline-block;max-width:100%;vertical-align:baseline;border-radius:6px;padding:0 .28em;margin:0 .06em;line-height:1.6;
+  text-indent:0;cursor:pointer;touch-action:manipulation;transition:background .2s,color .2s}
+.t .ans{visibility:hidden}
+.t .cv{position:absolute;inset:0;border-radius:6px;transform-origin:100% 100%;
+  background:repeating-linear-gradient(135deg,var(--cover-a) 0 7px,var(--cover-b) 7px 14px);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--primary) 30%,transparent)}
+.t .cv::after{content:"";position:absolute;right:0;bottom:0;width:11px;height:11px;border-radius:7px 0 6px 0;
+  background:linear-gradient(135deg,var(--sc-lowest) 0 50%,var(--primary) 50% 100%);opacity:.9}
+.t:hover .cv{filter:brightness(1.04)}
+.t.open{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;font-weight:500;
+  background:color-mix(in srgb,var(--primary-container) 80%,transparent);color:var(--on-primary-container)}
+.t.open .ans{visibility:visible}
+.t.open .cv{display:none}
+.t.open.peel .cv{display:block;animation:peel .42s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes peel{
+  0%{transform:none;opacity:1}
+  100%{transform:translate(-14%,-70%) rotate(-24deg) scale(.9);opacity:0}
+}
+.t.wrong{background:var(--error-container);color:var(--on-error-container)}
+.t.wrong::after{content:"";position:absolute;top:-1px;right:-2px;width:8px;height:8px;border-radius:50%;background:var(--error)}
+.t.drag{transition:none;box-shadow:var(--shadow)}
+.t.to-l{background:var(--error-container);color:var(--on-error-container)}
+.t.to-r{background:var(--sc-highest);color:var(--on-surface)}
+
+/* review */
+.rgroup{margin:18px 0 4px;font-size:14px;font-weight:700;color:var(--primary)}
+.ctx{margin:14px 0 0;font-size:12px;color:var(--on-surface-variant)}
+.empty{text-align:center;padding:36px 16px;color:var(--on-surface-variant)}
+.empty svg{width:48px;height:48px;margin:0 auto 12px;color:var(--outline)}
+.empty p{margin:0 auto;max-width:28em;font-size:14px;line-height:1.7}
+
+/* bottom nav */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--sc);display:flex;justify-content:center;gap:8px;
+  padding:12px max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.nav button{flex:1;max-width:240px;display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;color:var(--on-surface-variant);font-size:12px;font-weight:500;line-height:16px}
+.pill{position:relative;width:64px;height:32px;border-radius:16px;display:grid;place-items:center;transition:background .2s}
+.pill svg{width:24px;height:24px}
+.nav button[aria-current="page"]{color:var(--on-surface)}
+.nav button[aria-current="page"] .pill{background:var(--secondary-container);color:var(--on-secondary-container)}
+.badge{position:absolute;top:-2px;right:8px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--error);color:var(--on-error);font-size:11px;line-height:16px;text-align:center;font-variant-numeric:tabular-nums}
+
+/* snackbar */
+.snack{position:fixed;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));
+  bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:40;margin:0 auto;max-width:560px;border-radius:6px;padding:12px 8px 12px 16px;
+  background:var(--inverse-surface);color:var(--inverse-on-surface);display:flex;align-items:center;gap:8px;box-shadow:var(--shadow)}
+.snack span{flex:1;font-size:14px}
+.snack button{border:0;background:none;color:var(--inverse-primary);font-size:14px;font-weight:500;padding:8px 12px;border-radius:16px}
+
+@media (prefers-reduced-motion:reduce){
+  .t.open.peel .cv{animation:none}
+  .prog i,.t,.pill{transition:none}
+}
+@media (max-width:420px){
+  .sheet{padding-inline:12px}
+  .ln{font-size:14.5px}
+}
+</style>
+
+<header class="bar">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z"/></svg>
+  <h1>歴史はがし復習</h1>
+  <span class="sub">歴史（1年）プリント⑧〜⑪</span>
+</header>
+
+<main class="wrap" id="app"></main>
+
+<nav class="nav" aria-label="画面の切り替え">
+  <button id="nav-study" type="button"><span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z"/></svg></span>学習</button>
+  <button id="nav-review" type="button"><span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.4 6L14 4H5v17h2v-7h5.6l.4 2h7V6z"/></svg><span class="badge" id="badge" hidden>0</span></span>間違い</button>
+</nav>
+
+<div class="snack" id="snack" role="status" aria-live="polite" hidden><span id="snack-msg"></span><button type="button" id="snack-act">元に戻す</button></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- 原本データ ----------
+   行の先頭: T=プリント名 S=単元名 U=大見出し H=【見出し】 G=小見出し 0/1/2=本文(字下げ段階)
+   [[語]] = 原本の空欄(難易度1から隠れる)  [[語|n]] = 難易度n以上で隠れる */
+var UNITS = [
+{key:"⑧", short:"イスラーム教の成立", raw:`
+T|歴史プリント⑧
+S|イスラーム教の成立とヨーロッパ世界の形成
+U|① アラブの大征服とカリフ政権の成立
+H|[アラブ軍による大征服]
+G|〇イスラーム教の成立と発展
+0|・アラビア半島＝「[[イスラム商人]]」がラクダの遊牧やオアシスをつなぐ[[隊商貿易|3]]を営む。
+1|交易の中継地点である「[[メッカ]]」などが繁栄。
+1|※[[ビザンツ帝国|3]]と[[ササン朝|3]]の抗争のため。
+0|・「[[ムハンマド]]」の活動（[[7世紀|5]]はじめ）
+1|＝メッカの商人、神の啓示を受けて[[預言者|2]]となり、唯一神「[[アッラー]]」への服従を説く。
+1|→ 伝統的な[[多神教|3]]や[[偶像崇拝|3]]を否定、神のもとの平等を主張。
+1|＝イスラーム教の成立、聖典『[[コーラン]]』
+1|メッカの大商人から迫害され、[[メディナ|2]]へ移住（「[[ヒジュラ]]」：[[622年|2]]）。
+1|メディナにムスリムの共同体（「[[ウンマ]]」）を形成。
+1|⇒ メッカを征服したのち、アラビア半島を統一（[[632年|2]]）。
+0|※イスラーム教の特徴
+1|• イスラーム教徒＝「[[ムスリム]]」
+1|• 「[[偶像崇拝の禁止]]」（人がつくったものを崇拝してはならぬ）
+1|• 「[[六信五行]]」
+2|六信＝
+2|① [[神|1]]（[[アッラー|2]]）
+2|② [[天使|1]]（[[マラーイカ|2]]）：[[ジブリール|5]]、[[ミーカーイール|5]]、[[イズライール|5]]、[[イスラフィール|5]]
+2|③ [[使徒|1]]（[[ラスール|2]]）：ムハンマド（[[最後の使徒|3]]）、[[イエス|4]]なども
+2|④ [[啓典|1]]（[[キターブ|2]]）：日常生活の規範、神からムハンマドに対して下された啓示（[[114章|4]]）
+2|⑤ [[来世|1]]（[[アーヒラ|2]]）、⑥ [[定命|1]]（[[カダル|2]]）
+2|五行＝
+2|① [[信仰告白|1]]（[[シャハーダ|2]]）：「[[神のほかに神はなし、ムハンマドは神の使徒なり|5]]」と証言
+2|② [[礼拝|1]]（[[サラー|2]]）：一日[[5回|3]]（夜明け前、正午、午後、日没後、就寝前）、[[メッカ|3]]に向かって礼拝
+2|③ [[喜捨|1]]（[[ザカート|2]]）：施しによって信者同士が助け合う
+2|④ [[断食|1]]（[[サウム|2]]）：断食月（[[ラマダーン|2]]：イスラム歴[[9月|4]]）に夜明けから日没まで飲食を断つ
+2|※2025年は2月28日～3月29日
+2|⑤ [[巡礼|1]]（[[ハッジ|2]]）：イスラム歴[[12月|4]]の8日から13日の間、メッカ（[[カーバ神殿|3]]）に集まる
+2|※2025年は6月初旬、最低一生に一回はすること
+G|(2) アラブ・ムスリムの征服活動
+0|・ムハンマドの死後、「[[カリフ]]」が後継者としてウンマを指導。
+1|＝「[[正統カリフ時代]]」（[[632～661年|2]]）、ムスリムの合意でカリフを選出。
+1|[[4代目|5]]の「[[アリー]]」（[[661年|3]]に暗殺）までつづく。
+1|→ 征服活動により版図拡大。
+1|※[[ササン朝|3]]滅亡、[[ビザンツ帝国|3]]から[[シリア・エジプト|2]]を奪取。
+1|征服地で征服民（異教徒）から「[[ハラージュ]]」（地租）と「[[ジズヤ]]」（人頭税）を徴収。
+H|[シリアのカリフ政権]
+0|・[[661年|2]]、「[[ウマイヤ朝]]」の成立。
+1|＝シリア総督[[ムアーウィア|2]]がカリフを名乗り（[[660年|5]]）、開く（都は[[ダマスクス|2]]）。
+1|征服活動をすすめ東は[[インダス流域|3]]、西は[[イベリア半島|3]]まで版図を拡大。
+1|※[[フランク王国|3]]からは撤退。
+1|宗派の分裂
+2|• 「[[シーア派]]」＝アリーとその子孫のみをウンマの指導者と認める（[[少数派|3]]）。
+2|• 「[[スンナ派]]」＝ウマイヤ家のカリフを認める（＝アリーをふくむ歴代のカリフを認める）（[[多数派|3]]）。
+1|アラブ人を優遇、アラブ人以外のイスラーム改宗者の不満をまねき、滅亡（[[750年|2]]）。
+0|・「[[アッバース朝]]」の成立（750年）。
+1|＝ムスリム間の平等を実現、[[イラン人|3]]や[[トルコ人|3]]を官僚や「[[マムルーク]]」（奴隷）軍人として登用。
+1|国家の中心をシリアからイラン・イラクに移し、新都「[[バグダード]]」を造営。
+1|イスラーム法（「[[シャリーア]]」）にもとづく政治の開始
+1|→ イスラーム法学者（「[[ウラマー]]」）の活躍。
+H|[イスラーム文化の成立]
+0|・イスラーム文化＝[[融合文化|3]]
+1|※イスラーム教・[[アラビア語|3]]＋各地の文化。
+1|『[[千夜一夜物語（アラビアン・ナイト）|3]]』＝各地の説話の集成。
+0|・コーランにもとづいた学問の発達（[[神学|4]]、[[法学|4]]、歴史学、言語学など）。
+1|※絵画や彫刻はあまり発達せず、[[唐草文|3]]や[[アラビア文字|3]]を図案化した[[アラベスク|2]]を使用。
+0|・外来の学問（[[医学|4]]、[[天文学|4]]、哲学、幾何学など）も発展。
+1|※イベリア半島やイタリアを経由して西ヨーロッパ世界に伝播し、[[12世紀ルネサンス|2]]をもたらす。
+1|[[製紙法|3]]・[[羅針盤|3]]・[[火薬|3]]などの技術もヨーロッパに伝える。
+H|[イスラーム政権の多極化]
+0|・「[[後ウマイヤ朝]]」＝ウマイヤ朝滅亡後にイベリア半島に建国。
+1|首都[[コルドバ|2]]を中心に高度なイスラーム文化が開花。
+1|→ 各地にイスラーム政権が分立。
+0|・[[サーマーン朝|3]]＝[[9世紀後半|5]]、イラン。
+0|・「[[ファーティマ朝]]」＝[[10世紀|3]]、シーア派の一派がエジプトに建国、首都[[カイロ|2]]を建設。
+1|君主が当初から[[カリフ|3]]を名乗る。
+0|・[[ブワイフ朝|2]]＝シーア派イラン系の軍事政権。
+1|アッバース朝の弱体化に乗じ、バグダードに入城して実権を握る（[[946年|2]]）。
+1|→ アッバース朝の支配は名目的となり、各地に多様な政権が並立。
+1|※イスラーム文明圏の拡大へ。
+`},
+{key:"⑨", short:"ヨーロッパ世界の形成", raw:`
+T|歴史（1年）プリント⑨
+S|イスラーム教の成立とヨーロッパ世界の形成
+U|②ヨーロッパ世界の形成
+H|【ヨーロッパの風土と人々】
+G|（1）ヨーロッパの風土
+0|・ヨーロッパ＝ユーラシア大陸の「[[ウラル山脈]]」以西～[[大西洋|3]]に位置
+0|・地形＝「[[山地]]」（[[アルプス|3]]以南）と「[[平原]]」（標高[[200m|5]]未満が[[5割|5]]）※古期造山帯もあり（イギリスなど）
+0|・気候＝①[[地中海性気候|2]]：南ヨーロッパ、暑く乾燥（夏）、少量の降雨（冬）
+1|②「[[西岸海洋性気候]]」：西ヨーロッパ、雨が多く温暖
+1|③「[[亜寒帯気候]]」：東ヨーロッパ（寒暖の差が激しい[[大陸性気候|3]]）、北ヨーロッパ（冷涼）
+0|・大規模な人間の移動＝北東部（低温で乾燥）→南・西部（比較的温暖で湿潤）※文化の混合が発生
+G|（2）古代地中海世界
+0|・ヨーロッパ世界につながる古代文明が展開＝[[エーゲ文明|3]]、[[古代ギリシア|3]]、[[古代ローマ|3]]
+0|・[[ギリシア人|4]]、[[ローマ人|4]]が活躍
+0|・[[4世紀|3]]～＝古代地中海世界（古代ローマ帝国）→西ローマと東ローマに分裂
+0|・[[7世紀|3]]～＝[[西ヨーロッパ世界|2]]、[[東ヨーロッパ世界|2]]、[[イスラーム世界|2]]に分裂
+G|（3）西ヨーロッパ世界
+0|・西ローマ帝国滅亡後の世界（[[5世紀後半|4]]～）
+0|・[[ゲルマン人|3]]や[[ノルマン人|3]]が活躍 ※[[ケルト人|4]]も活動
+0|・ローマの遺産を継承＝[[カトリック教会|2]]、[[ラテン語|2]]
+0|・[[封建社会|2]]の成立
+G|（4）東ヨーロッパ世界
+0|・[[東ローマ帝国|3]]が存続（＝[[ビザンツ帝国|2]]）
+0|・[[スラヴ人|2]]（[[カルパティア山麓|4]]に原住）の登場、南・西・東の3つの集団に分かれて東ヨーロッパに移住
+1|※[[マジャール人|3]]らアジア系の人々も活動
+0|・[[ギリシア正教会|2]]、[[ギリシア語|2]]
+0|・ビザンツ皇帝がギリシア正教会を支配、集権的支配を維持
+H|【ゲルマン人の移動とイスラーム勢力の侵入】
+0|・「[[ゲルマン人]]」＝[[バルト海|3]]沿岸を原住地とする人々、小部族にわかれ、成年男性による民会で意思決定
+1|ローマ帝政後期に、王（軍事的指導者）のもと大部族へと成長
+1|→ローマ帝国内へ大移動（[[375年|2]]）
+0|・直接的原因＝アジア系「[[フン人]]」の西進 →[[東ゴート人|3]]の大半を征服・[[西ゴート人|3]]圧迫
+0|・西ローマ帝国内にゲルマン諸王国を建国 ※ゲルマン人の原住地には「[[スラヴ人]]」が移動
+1|＝[[西ゴート王国|3]]（[[ウマイヤ朝|2]]によって滅亡＝イベリア半島はイスラーム勢力の支配下へ）、[[東ゴート王国|4]]、
+1|[[ブルグンド王国|4]]、[[ヴァンダル王国|4]]、[[ランゴバルド王国|4]]、「[[フランク王国]]」、「[[アングロ＝サクソン7王国]]」
+0|・西ローマ帝国の滅亡＝ゲルマン人傭兵隊長[[オドアケル|2]]：[[476年|2]]、西ローマ帝国を滅ぼす
+H|【フランク王国の発展】
+0|・「[[フランク王国]]」＝西ヨーロッパ世界の最有力国、西ヨーロッパ世界の形成に大きな役割
+0|・「[[メロヴィング朝]]」（[[481～751年|3]]）
+1|＝481年、メロヴィング家の「[[クローヴィス]]」、フランク王即位後に全フランクを統一
+1|[[496年|4]]、正統派の[[アタナシウス派|2]]に改宗 →ローマ人支配者と良好な関係、他部族との争いを正当化
+1|[[6世紀半ば|5]]、[[ブルグンド王国|4]]征服：全[[ガリア|3]]統一
+1|[[8世紀|4]]、王権衰退：宮宰（[[マヨル＝ドムス|3]]）が実権掌握 →[[カロリング家|3]]の台頭
+1|※[[732年|2]]、宮宰の[[カール＝マルテル|2]]が「[[トゥール・ポワティエ間の戦い]]」でイスラーム軍を撃退
+1|（キリスト教世界の守護者を自認）
+0|・「[[カロリング朝]]」（[[751～987年|3]]）
+1|＝[[ピピン（小ピピン）|2]]：カール＝マルテルの子、751年メロヴィング朝を廃して即位 →カロリング朝創始
+H|【ローマ＝カトリック教会の成長】
+G|（1）ローマ教会の発展
+0|・[[ローマ＝カトリック教会|2]]＝フランク王国とともに西ヨーロッパ世界の形成に大きな役割
+0|・ローマ帝国末期＝[[五本山|3]]のうち、[[ローマ教会|3]]と[[コンスタンティノープル教会|3]]が最有力
+1|→西ローマ滅亡後、ローマ教会はコンスタンティノープル教会（ビザンツ皇帝の支配下）から分離傾向
+1|※ゲルマン人への布教などにより勢力拡大、他の教会を凌ぐ権威を持つと主張（＝「[[ペテロの後継者]]」を自称）
+G|（2）東西教会の対立と分離
+0|・聖像をめぐる対立＝ビザンツ皇帝[[レオン3世|2]]が「[[聖像禁止令]]」を発布（[[726年|2]]）
+1|※偶像崇拝を禁ずる教理に反するため
+1|⇔ローマ教会の反発（ゲルマン人への布教に必要）、コンスタンティノープル教会と対立
+1|政治的な保護を求めて[[フランク王国|3]]へ接近、結束強化
+1|その代わりに[[ピピン|3]]の王位継承を承認
+1|→返礼として[[イタリアのラヴェンナ地方|2]]をローマ教皇に寄進（＝「[[ピピンの寄進]]」）
+H|【カール大帝】
+0|・「[[カール大帝]]」（シャルルマーニュ）（在位[[768～814年|3]]）
+1|＝西ヨーロッパ主要部を統一、全国を州に分けて各地の有力豪族を[[伯|2]]に任命、伯は[[巡察使|2]]で監督
+1|[[800年|2]]、[[教皇レオ3世|2]]からローマ皇帝の帝冠を受ける＝「[[西ローマ帝国]]」の復活
+1|※ビザンツ皇帝に対抗できる後ろ盾にするため
+1|→[[ローマ以来の古典古代文化|3]]・[[キリスト教|3]]・[[ゲルマン人|3]]が融合し、西ヨーロッパ中世世界の誕生
+0|・カールの戴冠の意義：①西ヨーロッパ中世世界が誕生
+1|＝ローマ以来の古典古代文化・キリスト教・ゲルマン人が融合
+1|②ローマ教会のビザンツ皇帝からの独立
+1|→[[11世紀|3]]、「[[ローマ＝カトリック教会]]」、「[[ギリシア正教会]]」の二つに分裂
+0|・地中海世界の分裂＝西ヨーロッパ世界・東ヨーロッパ世界・イスラーム世界 →独自の歴史を形成
+H|【分裂するフランク王国】
+0|・フランク王国＝カールと伯との個人的な結合体 →カールの死後、内紛発生
+1|＝[[843年|2]]、[[ヴェルダン条約|2]] →東・西・中部フランクに3分裂
+1|[[870年|2]]、「[[メルセン条約]]」 →東フランク（[[ドイツ|3]]地域）・西フランク（[[フランス|3]]地域）・[[イタリア|3]]に発展
+0|・東フランク＝「[[オットー1世]]」がローマ教皇から帝冠をうけ（[[962年|2]]）、「[[神聖ローマ帝国]]」の祖になる
+1|※マジャール人やスラヴ人の侵入を撃退、[[北イタリア|4]]を制圧
+1|イタリア政策のため諸侯に譲歩、本国で諸侯の自立傾向をまねく
+0|・西フランク＝パリ伯「[[ユーグ＝カペー]]」が王位につき、「[[カペー朝]]」を開始 ※パリ周辺のみを支配、弱い王権
+0|・イタリア＝神聖ローマ皇帝やイスラーム勢力の侵入など、混乱が続く
+H|【外部勢力の侵入とヨーロッパ世界】
+0|・[[8～10世紀|3]]の西ヨーロッパ
+1|＝スラヴ人、イスラーム勢力、[[マジャール人|3]]、「[[ノルマン人]]」などが侵入 →混乱の時代
+0|・ノルマン人（[[ヴァイキング|2]]）
+1|＝[[スカンディナヴィア半島|3]]・[[ユトランド半島|3]]に居住するゲルマン人の一派（[[北ゲルマン|3]]）
+1|[[8世紀後半|5]]、商業や海賊・略奪行為を目的にヨーロッパ各地に海上遠征
+1|→ヴァイキング船（細長く浅底）：河川をさかのぼり、内陸深く侵入
+0|・北フランス＝[[10世紀初め|5]]、指導者[[ロロ|3]]：「[[ノルマンディー公国]]」建国
+0|・南イタリア・シチリア島＝[[12世紀前半|4]]、「[[両シチリア王国]]」建国
+0|・イングランド（大ブリテン島中・南部）
+1|＝[[アングロ＝サクソン7王国|3]]（[[9世紀前半|5]]、[[エグバート|3]]統一）
+1|[[9世紀末|5]]、[[アルフレッド大王|2]]のノルマン人撃退
+1|[[1016年|3]]、[[デーン人|3]]（デンマーク地方のノルマン人）の王[[クヌート|3]]の征服
+1|[[1066年|2]]、「[[ノルマン人]]」の征服（[[ノルマン＝コンクェスト|2]]）
+1|→[[ウィリアム1世|2]]として「[[ノルマン朝]]」を創始
+0|・ロシア＝首領[[リューリク|3]]の一派（[[ルーシ|3]]）、[[ドニエプル川|4]]流域のスラヴ人地域に進出
+1|→9世紀、「[[ノヴゴロド公国]]」・[[キエフ公国|2]]建設：ロシアの起源
+H|【封建社会の成立】
+0|・「[[封建社会]]」＝「[[封建的主従関係]]」と「[[荘園制]]」という二つのしくみから成り立つ社会 ※11～12世紀に成立
+1|西ヨーロッパ中世世界の基本的な骨組み
+0|・民族移動やノルマン人の侵入により、生命と財産保護のため、弱者が身近な強者に保護を求める
+0|・封建的主従関係＝上位者と主従契約を結び、土地（[[封土|2]]）を分け与えてもらう代わりに、
+1|家臣として[[忠誠|3]]を誓い、[[軍事的奉仕|3]]などの義務を負う
+1|※ただし、一方的なものではなく[[双務的|2]]で契約の破棄も可能
+1|家臣は[[複数の主君|3]]と契約することも可能
+1|大諸侯（大貴族）は多くの[[騎士|2]]（小貴族）を家臣として従えて自立、国王にならぶ権力を保持
+1|→地方分権的で、国王は実質的に大諸侯の1人にすぎない
+0|・[[荘園|2]]＝領主の所有地
+1|[[領主直営地|3]]・[[農民保有地|3]]・[[共同利用地|3]]（牧草地や森など）から成立
+1|手工業者も居住：自給自足的な[[現物経済|3]]が支配的
+0|・領主の特権＝荘園・[[農奴|2]]（不自由身分の農民）を自由に支配
+1|「[[不輸不入権]]」（国王の役人の立ち入りや課税を拒否）・「[[裁判権]]」（所領の農民を裁く権利）など
+0|・農奴の負担＝移動の自由なし、[[結婚税|3]]・[[死亡税|3]]の義務、[[パン焼きかまど|4]]や[[水車|4]]の使用料も徴収
+1|「[[賦役]]」（領主直営地で無償労働）と「[[貢納]]」（自分の保有地から生産物を納める）の義務
+H|【ビザンツ帝国の成立】
+0|・東ローマ帝国＝「[[ビザンツ帝国]]」
+0|・東ヨーロッパで経済的・文化的な先進文明圏優位を保持
+1|＝[[ゲルマン人の大移動|3]]による深刻な打撃うけず
+1|[[ギリシア正教|2]]と[[ギリシア古典文化|3]]の融合 →独自の文化的世界形成
+1|[[黒海|3]]と[[地中海|3]]を結ぶ交通の要衝、東西交易の中心として繁栄
+1|→首都「[[コンスタンティノープル]]」：ヨーロッパ世界最大の貿易都市
+0|・ビザンツ皇帝＝政治と宗教（地上における[[キリストの代理人|3]]としてギリシア正教会を支配）の最高権力者
+0|・「[[ユスティニアヌス大帝]]」（在位[[527～565年|3]]）の時代
+1|＝外征：[[ヴァンダル王国|3]]・[[東ゴート王国|3]]征服 →一時的に地中海世界にローマ帝国復活
+1|内政：『[[ローマ法大全]]』の編纂＝ローマ帝国の法を集大成、[[ハギア＝ソフィア聖堂|2]]の建立
+0|・その後の変遷
+1|＝長期の征服戦争による国力低下 →ユスティニアヌス大帝の死後、支配圏縮小
+1|[[11世紀|3]]、[[セルジューク朝|2]]に[[アナトリア|3]]を奪われる
+1|[[13世紀前半|4]]、[[第4回十字軍|2]]の首都占領 →[[ラテン帝国|2]]建国（一時滅亡）
+1|[[1453年|2]]、「[[オスマン帝国]]」に滅ぼされる
+`},
+{key:"⑩", short:"西欧の封建社会", raw:`
+T|歴史（1年）プリント⑩
+S|ヨーロッパ世界の変容と展開
+U|①西ヨーロッパの封建社会
+H|【教会の権威】
+0|・中世西ヨーロッパ
+1|＝封建社会：王権が弱体であるため統一的権力になれず
+1|⇔[[ローマ＝カトリック教会|2]]：西ヨーロッパ世界に普遍的権威確立
+0|・聖職者階層制の成立＝「[[教皇]]」を頂点とし、[[大司教|3]]・[[司教|3]]・[[司祭|3]]・[[修道院長|3]]など
+1|→聖職者の序列を定めたピラミッド型組織の完成
+0|・高位聖職者＝国王・貴族から寄進された荘園を持つ大領主
+1|→農民からの「[[十分の一税]]」、教会法に基づく独自の[[裁判権|3]]、冠婚葬祭や[[ミサ|3]]を通じた影響力
+1|⇒皇帝・国王など世俗権力が教会に介入し、聖職者以外の人物（[[俗人|3]]）を任命
+1|※「[[聖職叙任権]]」（高位聖職者を任命する権利）があるため
+0|・世俗権力の影響＝[[聖職売買|2]]など弊害の発生
+1|→[[10世紀|3]]以降、「[[クリュニー修道院]]」を中心とする改革運動がおこる
+0|・教皇「[[グレゴリウス7世]]」＝教会改革運動を推進 →教皇権強化をもくろむ
+1|※[[聖職売買|3]]・聖職者の妻帯禁止、
+1|聖職叙任権の世俗権力からの奪回（＝「[[叙任権闘争]]」）
+1|＝ドイツ王（のち神聖ローマ皇帝）「[[ハインリヒ4世]]」と対立
+1|→教皇が改革を無視する皇帝を[[破門|2]] →ドイツ諸侯の王位廃位決議
+1|→[[1077年|2]]、王は教皇に謝罪：「[[カノッサの屈辱]]」
+1|[[ヴォルムス協約|2]]（[[1122年|3]]）：両者の妥協が成立し闘争は終結
+1|⇒教会の権威が西ヨーロッパ社会全体におよぶ
+1|：[[13世紀|3]]の「[[インノケンティウス3世]]」の時が絶頂期
+H|【十字軍とその影響】
+0|・中世西ヨーロッパ社会の安定と成長
+1|＝封建社会の安定、環境の変化（気候の[[温暖化|3]]、[[三圃制|2]]の普及、[[犂|4]]や[[水車|4]]の改良）によって農業生産量増大
+1|→[[人口|3]]の増大
+1|⇒[[開墾運動|3]]、[[オランダの干拓|3]]、エルベ川以東への[[東方植民|2]]、[[イベリア半島の国土回復運動|2]]
+1|＋[[十字軍運動|2]]
+G|〇十字軍
+0|・直接的原因＝イスラーム勢力（[[セルジューク朝|2]]）の[[東地中海沿岸|3]]進出
+1|→聖地[[イェルサレム|2]]奪取・ビザンツ帝国圧迫 →ビザンツ皇帝、教皇に救援要請
+0|・「[[クレルモン公会議]]」（[[1095年|2]]）：教皇「[[ウルバヌス2世]]」、聖地回復の聖戦を提唱（＝「[[十字軍]]」）
+0|・第1回十字軍（[[1096～99年|4]]）＝各国の諸侯・騎士が遠征、聖地を奪回し、「[[イェルサレム王国]]」を建設
+1|⇔第2回目以降、成果が上がらず
+1|※約[[200年間|4]]に[[7回|5]]の十字軍、第4回十字軍は[[ヴェネツィア商人|2]]の要請で[[コンスタンティノープル|2]]を占領
+G|〇十字軍の影響
+0|・遠征の失敗による教皇の権威低下、参加した諸侯の没落 →各国で国王の権威の強化
+0|・十字軍の輸送で[[イタリア諸都市|3]]繁栄、ビザンツ帝国やイスラーム世界から文物が流入し西ヨーロッパを刺激
+H|【商業の発展】
+0|・封建社会の安定、農業生産量の増大 →余った生産物の交換活発化
+0|・[[ムスリム商人|3]]・[[ノルマン人|3]]の商業活動、十字軍遠征による[[貨幣経済|3]]や[[遠隔地商業|3]]の発達
+1|＝[[地中海商業圏|2]]：イタリアの「[[港市]]」（[[ヴェネツィア|2]]など）、「[[香辛料]]」など奢侈品が中心（「[[東方貿易]]」）
+1|※内陸都市（[[ミラノ|3]]、[[フィレンツェ|3]]）では[[毛織物|3]]や[[金融業|3]]などが繁栄
+1|[[北ヨーロッパ商業圏|2]]：北ドイツ諸都市（[[リューベック|3]]、[[ハンブルグ|4]]、[[ブレーメン|4]]）、生活必需品が中心
+1|※[[フランドル地方|2]]、毛織物 ←[[イギリス|3]]の羊毛を利用
+1|二大商業圏の中継地：「[[シャンパーニュ地方]]」（[[定期市|2]]の開催）、[[アウクスブルク|3]]（イタリアとドイツを結ぶ要衝）
+H|【中世都市の成立と市民たち】
+0|・都市の自治＝活発な経済活動により都市が発達、自治権を獲得し、「[[自治都市]]」に成長
+1|※イタリアでは周辺農村を併合し都市国家化（＝[[コムーネ|2]]）
+1|ドイツでは皇帝から[[特許状|3]]を得て、皇帝直属の[[自由都市|2]]（[[帝国都市|3]]）へ（諸侯に匹敵する地位）
+1|→[[ロンバルディア同盟|2]]（イタリア）、[[ハンザ同盟|2]]（ドイツ）など[[都市同盟|3]]を結成
+0|・中世都市＝周囲の[[城壁|4]]、[[広場|4]]や[[時計台|4]]、自治の中心として[[市庁舎|4]]
+1|「[[ギルド]]」（同職組合）を中心とする自治、親方（「[[マイスター]]」）のみが所属（職人、徒弟は除外）
+1|→自由競争を禁止、都市の特権層として市政を独占、貴族化
+1|[[フッガー家|2]]（[[アウクスブルク|3]]）や「[[メディチ家]]」（[[フィレンツェ|3]]）のような富豪も登場
+1|周辺の荘園からの農奴たちが自由を求めて流入することも（「[[都市の空気は自由にする]]」）
+H|【東ヨーロッパ世界】
+0|・[[スラヴ人|2]]＝[[カルパティア山脈|3]]の北方が原住地
+1|[[6世紀|4]]以降、南・西・東の3つの集団に分かれて東ヨーロッパに移住
+0|・東スラヴ人＝[[ロシア人|3]]・[[ウクライナ人|3]]など、[[ノヴゴロド国|3]]・[[キエフ公国|3]]を建国したノルマン人と同化
+1|※キエフ公国＝ビザンツ帝国を模倣した[[専制君主制|3]]、「[[ギリシア正教]]」に改宗
+1|[[15世紀末|4]]の[[モスクワ大公国|2]]はビザンツ帝国の後継者を自認（「[[第三のローマ]]」と自称）
+1|[[17世紀|4]]に[[ロマノフ朝|2]]（のちのロシア帝国）が成立
+0|・南スラヴ人＝[[セルビア人|2]]、ビザンツ帝国に服属し[[ギリシア正教|3]]に改宗、[[12世紀|4]]に独立、[[14世紀前半|5]]に強国へ
+1|[[クロアティア人|2]]など、フランク王国の影響で[[ローマ＝カトリック|3]]を受容
+1|→[[14世紀末|4]]以降、[[オスマン帝国|2]]の影響下に入り、イスラームに改宗することもあった
+0|・西スラヴ人＝[[ポーランド人|2]]、[[チェック人|2]]など、西ヨーロッパの影響でローマ＝カトリックに改宗
+1|ポーランド：[[ドイツ騎士団|3]]に対抗して、[[ヤゲウォ朝|2]]リトアニア＝ポーランド王国を建国
+1|チェック人：[[10世紀|4]]に[[ベーメン王国|2]]を統一、[[11世紀|4]]に神聖ローマ帝国に編入
+0|・非スラヴ系諸民族＝[[ブルガール人|2]]：スラヴ化してギリシア正教に改宗、[[14世紀|4]]にオスマン帝国に征服
+1|[[マジャール人|2]]：[[ハンガリー王国|2]]を建国し、ローマ＝カトリックを受容
+1|[[16世紀|4]]にオスマン帝国、[[17世紀末|5]]にはハプスブルク家の支配下に
+`},
+{key:"⑪", short:"西欧世界の変容", raw:`
+T|歴史（1年）プリント⑪
+S|西ヨーロッパ世界の変容
+U|② 西ヨーロッパ世界の変容
+H|【封建社会の衰退】
+0|・[[14世紀|3]]、自給自足の封建社会の仕組みの崩壊
+0|①[[貨幣経済|2]]の普及のため、領主が貨幣を必要とする
+1|→ [[賦役|3]]をやめて[[直営地|3]]を農民に貸与、農民はその[[地代|3]]を生産物や貨幣で納める
+1|貨幣獲得のために農民が市場で生産物を売却
+1|→ 地代の残りの貨幣を貯蓄 → 経済力向上
+0|②[[農業人口の減少|3]]＝14世紀～、[[寒冷化|3]]、凶作や飢饉、「[[黒死病]]」（[[ペスト|2]]）の流行、戦乱
+1|→ 労働力確保のため農民の待遇向上が必要
+0|⇒ 農民の社会的地位向上、[[自営農民|2]]へ成長（イギリス、フランス、西南ドイツ）
+0|⇔ 領主層は没落、束縛を再び強化（[[封建反動|2]]）するも農民の抵抗にあう
+1|：[[ジャックリーの乱|2]]（フランス）、[[ワット＝タイラーの乱|2]]（イギリス）
+0|※[[大砲|3]]の発明（[[14～15世紀|5]]）による戦術の変化も[[騎士|3]]（＝中小領主）の没落を推進
+0|・都市の市民＝市場を統一する中央主権的な政治権力の出現を希求
+1|→ 国王に協力、国王は諸侯や騎士を[[廷臣|3]]とすることに成功、諸侯は単なる[[地主|3]]へ
+0|⇒ 封建社会の解体、各国は近代的な[[中央集権国家|2]]へ
+H|【教皇権の衰退】
+0|・背景＝[[十字軍の失敗|3]]や各国の王権強化
+1|→ 教皇の権威の衰退
+0|・「[[アナーニ事件]]」＝教皇[[ボニファティウス8世|2]]がフランス国王[[フィリップ4世|2]]に捕縛
+0|・「[[教会大分裂]]」（[[大シスマ|2]]）＝ローマ教皇位の分裂、教皇がローマと「[[アヴィニョン]]」（[[南フランス|3]]）に並立
+1|→ 教皇と教会の権威の失墜
+1|[[ウィクリフ|2]]（イギリス）や「[[フス]]」（[[ベーメン|3]]）など教会を批判する勢力も出現
+1|⇒「[[コンスタンツ公会議]]」で解決
+1|※ただし、教皇権の勢いは戻らず
+H|【イギリスとフランス】
+0|・[[13世紀|3]]以降、ヨーロッパ各国で[[身分制議会|2]]の開催
+1|＝話し合いを通じて国内統一（中央集権化）を目指す
+G|〇イギリス
+0|・他の国と比べて王権が強い
+1|※[[ノルマン朝|3]]が[[征服王朝|3]]であるため
+0|・「[[プランタジネット朝]]」＝ノルマン朝断絶後、フランスの貴族（[[アンジュー伯|3]]）が即位、フランス西半部も所有
+0|⇔ [[ジョン王|2]]：多くの失政（フランスの領地の大半を失う、教会からも[[破門|3]]、[[重税|3]]）
+1|→ [[諸侯の反乱|3]]、諸侯の要求を受諾
+1|[[大憲章|2]]（「[[マグナ＝カルタ]]」）
+1|※イギリス[[立憲政治|2]]の基礎
+1|以後、身分制議会の整備
+1|※[[上院|3]]（高位聖職者と大貴族）と[[下院|3]]（州と都市の代表）の[[二院制|3]]
+0|・軍事的機能を失った騎士が地主層として[[ジェントリ|2]]（[[郷紳|3]]）と呼ばれる州を代表する勢力へ
+G|〇フランス
+0|・[[カペー朝|2]]＝本来、王権が弱かったが……
+1|「[[フィリップ2世]]」：ジョン王からイギリス領を奪取
+1|[[ルイ9世|2]]：南フランスの異端「[[アルビジョワ派]]」を征服して（[[アルビジョワ十字軍|3]]）、南フランスに進出
+1|※[[マニ教|3]]の影響を受け、[[二元論的|3]]な世界観を持ち、教会の権力や富を否定し[[清貧|3]]を主張
+1|[[フィリップ4世|2]]：教皇との争いに際し、聖職者・貴族・平民の代表者が出席する「[[三部会]]」を開催
+1|※教皇をおさえたので王権の強化へ
+H|【百年戦争とバラ戦争】
+G|〇百年戦争（[[1339～1453年|2]]）
+0|・フランスでカペー朝が断絶し、「[[ヴァロワ朝]]」が成立
+1|→ イギリス国王「[[エドワード3世]]」がフランス王位継承権を主張し、開戦
+0|・イギリス軍が優勢であったが、[[シャルル7世|2]]のとき、「[[ジャンヌ＝ダルク]]」の活躍で形勢逆転、フランスの勝利
+0|・フランスでは長期の戦乱のため諸侯・騎士が没落
+1|→ [[中央集権化|3]]の進展
+1|※[[常備軍|3]]の設置など
+G|〇バラ戦争
+0|・「[[ランカスター家]]」、「[[ヨーク家]]」による王位継承の内乱
+1|※諸侯、騎士が両派に分かれて激闘
+0|・ランカスター派の[[ヘンリ7世|2]]が即位して（[[テューダー朝|2]]の開始）、ヨーク家の[[エリザベス|3]]と結婚して終結
+1|→ 百年戦争に続く内乱によって諸侯・騎士が没落、王権は強大となり、[[絶対王政|2]]を実現する
+0|・テューダー朝の時代（[[1536年|4]]）に、[[ウェールズ|3]]を併合
+H|【スペインとポルトガル】
+0|・イスラームに対する「[[レコンキスタ]]」（国土回復運動）で、[[カスティリャ|3]]、[[アラゴン|3]]、[[ポルトガル|3]]の建国
+0|・カスティリャとアラゴン
+1|→ カスティリャ王女[[イサベル|2]]とアラゴン王子[[フェルディナンド|2]]の結婚で、「[[スペイン王国]]」の成立（[[1479年|2]]）
+1|[[1492年|2]]にイスラーム勢力（[[ナスル朝|2]]）をほろぼし国王が集権的国家を建設、海外進出も開始
+0|・ポルトガル＝[[12世紀|4]]にカスティリャから独立、[[15世紀後半|5]]に王権強化、アジア航路の開拓開始
+H|【ドイツ・スイス・イタリアと北欧】
+G|〇ドイツ（神聖ローマ帝国）
+0|・ドイツ＝皇帝の中央集権化失敗、諸侯（「[[領邦君主]]」）・[[自由都市|3]]の勢力が強く統一の困難な状態
+1|※[[13世紀後半|4]]、事実上皇帝のいない混乱の時代（[[大空位時代|2]]）
+1|→ [[金印勅書|2]]により神聖ローマ皇帝の選出権を聖俗の[[七選帝侯|2]]に認める
+1|：15世紀以降、皇帝が「[[ハプスブルク家]]」から選ばれるようになる
+0|⇔ 帝国統一は失敗、帝国内に[[300|5]]ほどの[[領邦|3]]が分立
+0|・「[[東方植民]]」＝[[エルベ川|3]]以東（[[スラブ人|4]]、[[マジャール人|4]]）へのドイツ人の進出
+1|[[ドイツ騎士団領|2]]など諸侯国の形成、[[15世紀|4]]以降西ヨーロッパ向けの[[穀物生産|3]]が大規模化
+G|〇スイス
+0|＝[[13世紀末|4]]、[[ハプスブルク家|3]]に対し独立闘争、[[15世紀|4]]に事実上独立、[[ウェストファリア条約|2]]（[[1648年|3]]）で承認
+0|・[[イタリア|3]]＝[[教皇領|3]]・[[諸侯領|3]]・[[都市共和国|3]]の分立状態、外国勢力の進出のため統一が進まない
+0|・北欧＝[[14世紀末|4]]、[[カルマル同盟|2]]の成立（[[デンマーク|3]]、[[スウェーデン|3]]、[[ノルウェー|3]]）
+1|→ [[デンマーク|4]]を中心とする[[同君連合|3]]の王国として一大勢力に
+H|【中世文化】
+0|・「[[キリスト教]]」を基礎とする学問と芸術
+1|→ 教会・修道院が教育機関の役割、[[11世紀|4]]には各地に[[大学|2]]が設立
+1|キリスト教の神学（神や宗教的な事柄を考察）を体系化するために学問が発達
+1|※[[スコラ学|2]]＝キリスト教の信仰を論理的に体系化（教会の権威を認め、教義の学問的根拠づけを行う）
+1|教会・修道院の建築と装飾のために美術が発展
+1|※[[ロマネスク様式|2]]と[[ゴシック様式|2]]
+0|・文学＝[[騎士道物語|2]]（歴史的な物語・英雄伝説を素材とする詩（＝[[叙事詩|3]]））、[[口語（俗語）|3]]で表現（⇔[[ラテン語|3]]）
+1|：『[[ローランの歌|2]]』（フランス）、『[[ニーベルンゲンの歌|2]]』（ドイツ）、『[[アーサー王物語|2]]』（イギリス）など
+`}
+];
+
+var LEVELS = [
+  ["入門","原本の空欄だけを隠します"],
+  ["基本","＋重要な人名・年代・用語"],
+  ["標準","＋主要な用語・地名・民族名"],
+  ["発展","＋細かい用語・世紀・固有名詞"],
+  ["完全","ほぼすべての重要語を隠します"]
+];
+
+/* ---------- 解析 ---------- */
+var TERM = {};
+var TERM_RE = /\[\[([^\]|]+?)(?:\|([1-5]))?\]\]/g;
+UNITS.forEach(function(u,ui){
+  u.lines = [];
+  u.raw.trim().split("\n").forEach(function(ln,li){
+    var p = ln.indexOf("|"); if(p<0) return;
+    var k = ln.slice(0,p), body = ln.slice(p+1), parts = [], last = 0, m;
+    TERM_RE.lastIndex = 0;
+    while((m = TERM_RE.exec(body))){
+      if(m.index>last) parts.push({s:body.slice(last,m.index)});
+      var id = ui+":"+li+":"+parts.length;
+      var t = {id:id,s:m[1],tag:+(m[2]||1),u:ui,li:li};
+      TERM[id] = t; parts.push({term:t});
+      last = m.index + m[0].length;
+    }
+    if(last<body.length) parts.push({s:body.slice(last)});
+    u.lines.push({k:k,parts:parts,li:li});
+  });
+});
+
+/* ---------- 状態 ---------- */
+var KEY = "rekishi-hagashi-v1";
+var st = {level:2, unit:0, tab:"study", rUnit:-1, wrong:[], hintClosed:false};
+try{ var saved = JSON.parse(localStorage.getItem(KEY)||"null"); if(saved){ for(var k in st){ if(k in saved) st[k]=saved[k]; } } }catch(e){}
+st.wrong = (st.wrong||[]).filter(function(id){ return TERM[id]; });
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} }
+var opened = new Set(), rOpened = new Set();
+
+var app = document.getElementById("app");
+var ICON = {
+  check:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>',
+  close:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>',
+  refresh:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>',
+  flag:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.4 6L14 4H5v17h2v-7h5.6l.4 2h7V6z"/></svg>'
+};
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+
+/* ---------- 描画 ---------- */
+function termHTML(t, isOpen, isWrong){
+  var cls = "t"+(isOpen?" open":"")+(isOpen&&isWrong?" wrong":"");
+  var label = isOpen ? t.s+"。左矢印キーで間違いに保存、右矢印キーで取り消し" : "隠れた語。押すとはがれます";
+  return '<span class="'+cls+'" data-id="'+t.id+'" role="button" tabindex="0" aria-label="'+esc(label)+'"><span class="ans">'+esc(t.s)+'</span><span class="cv" aria-hidden="true"></span></span>';
+}
+function lineHTML(L, mode, wrongSet){
+  var inner = L.parts.map(function(p){
+    if(!p.term) return esc(p.s);
+    var t = p.term;
+    if(mode==="study"){
+      if(t.tag>st.level) return esc(t.s);
+      return termHTML(t, opened.has(t.id), wrongSet.has(t.id));
+    }
+    return wrongSet.has(t.id) ? termHTML(t, rOpened.has(t.id), true) : esc(t.s);
+  }).join("");
+  switch(L.k){
+    case "T": return '<p class="sh-t">'+inner+'</p>';
+    case "S": return '<h2 class="sh-s">'+inner+'</h2>';
+    case "U": return '<h3 class="sh-u">'+inner+'</h3>';
+    case "H": return '<h4 class="sh-h">'+inner+'</h4>';
+    case "G": return '<h5 class="sh-g">'+inner+'</h5>';
+    default:  return '<p class="ln lv'+L.k+'">'+inner+'</p>';
+  }
+}
+function unitStats(ui){
+  var n=0, o=0, w=0;
+  UNITS[ui].lines.forEach(function(L){ L.parts.forEach(function(p){
+    if(p.term && p.term.tag<=st.level){ n++; if(opened.has(p.term.id)) o++; }
+    if(p.term && st.wrong.indexOf(p.term.id)>=0) w++;
+  }); });
+  return {n:n,o:o,w:w};
+}
+function wrongByUnit(){
+  var c=[0,0,0,0]; st.wrong.forEach(function(id){ c[TERM[id].u]++; }); return c;
+}
+
+function renderStudy(){
+  var u = UNITS[st.unit], ws = new Set(st.wrong), s = unitStats(st.unit);
+  var chips = UNITS.map(function(x,i){
+    return '<button type="button" class="chip" data-unit="'+i+'" aria-pressed="'+(i===st.unit)+'">'+(i===st.unit?ICON.check:"")+x.key+" "+esc(x.short)+'</button>';
+  }).join("");
+  var seg = LEVELS.map(function(l,i){
+    return '<button type="button" role="radio" data-lv="'+(i+1)+'" aria-checked="'+((i+1)===st.level)+'">'+(i+1)+'</button>';
+  }).join("");
+  var hint = st.hintClosed ? "" :
+    '<section class="card hint" aria-label="使い方"><div class="hhead"><h2>使い方</h2><span class="spacer"></span><button type="button" class="x" data-act="closeHint" aria-label="使い方を閉じる">'+ICON.close+'</button></div>'+
+    '<ul class="steps"><li><kbd>タップ</kbd>隠れた語をはがして答えを見る</li><li><kbd class="w">← 左スワイプ</kbd>間違えた語を「間違い」に保存</li><li><kbd>右スワイプ →</kbd>保存を取り消す</li></ul></section>';
+  var pct = s.n ? Math.round(s.o/s.n*100) : 0;
+  var body = u.lines.map(function(L){ return lineHTML(L,"study",ws); }).join("");
+  app.dataset.mode = "study";
+  app.innerHTML =
+    '<div class="chips" role="group" aria-label="プリントを選ぶ">'+chips+'</div>'+
+    '<section class="card" aria-label="難易度"><h2>むずかしさ</h2>'+
+      '<div class="seg" role="radiogroup" aria-label="難易度を選ぶ（1がやさしい、5が難しい）">'+seg+'</div>'+
+      '<p class="lvdesc"><b>Lv'+st.level+' '+LEVELS[st.level-1][0]+'</b>　'+LEVELS[st.level-1][1]+'</p>'+
+      '<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><i id="prog" style="width:'+pct+'%"></i></div>'+
+      '<div class="row"><div class="stats" id="stats"></div><span class="spacer"></span>'+
+      '<button type="button" class="btn tonal" data-act="reset">'+ICON.refresh+'かくし直す</button></div>'+
+    '</section>'+ hint +
+    '<article class="sheet" aria-label="'+esc(u.key)+'のプリント">'+body+'</article>';
+  paintStats();
+}
+function paintStats(){
+  var el = document.getElementById("stats"); if(!el) return;
+  var s = unitStats(st.unit);
+  el.innerHTML = '<span>かくれ語 <b>'+s.n+'</b></span><span>はがした <b>'+s.o+'</b></span><span>間違い <b>'+s.w+'</b></span>';
+  var pr = document.getElementById("prog"); if(pr) pr.style.width = (s.n? Math.round(s.o/s.n*100):0)+"%";
+}
+
+function renderReview(){
+  var ws = new Set(st.wrong), cnt = wrongByUnit(), total = st.wrong.length;
+  var chips = '<button type="button" class="chip" data-runit="-1" aria-pressed="'+(st.rUnit===-1)+'">'+(st.rUnit===-1?ICON.check:"")+'すべて '+total+'</button>' +
+    UNITS.map(function(x,i){ return '<button type="button" class="chip" data-runit="'+i+'" aria-pressed="'+(st.rUnit===i)+'">'+(st.rUnit===i?ICON.check:"")+x.key+' '+cnt[i]+'</button>'; }).join("");
+  var out = "";
+  UNITS.forEach(function(u,ui){
+    if(st.rUnit!==-1 && st.rUnit!==ui) return;
+    var curH="", curG="", curU="", lastCtx=null, html="";
+    u.lines.forEach(function(L){
+      if(L.k==="U"){ curU=L.parts.map(function(p){return p.s||"";}).join(""); curH=""; curG=""; return; }
+      if(L.k==="H"){ curH=L.parts.map(function(p){return p.s||"";}).join(""); curG=""; return; }
+      if(L.k==="G"){ curG=L.parts.map(function(p){return p.s||"";}).join(""); return; }
+      if(L.k==="T"||L.k==="S") return;
+      var has = L.parts.some(function(p){ return p.term && ws.has(p.term.id); });
+      if(!has) return;
+      var ctx = [curH||curU, curG].filter(Boolean).join(" › ");
+      if(ctx!==lastCtx){ html += '<div class="ctx">'+esc(ctx)+'</div>'; lastCtx = ctx; }
+      html += lineHTML(L,"review",ws);
+    });
+    if(html) out += '<div class="rgroup">'+esc(u.key)+' '+esc(u.short)+'</div>'+html;
+  });
+  app.dataset.mode = "review";
+  if(!total){
+    app.innerHTML = '<div class="chips">'+chips+'</div><div class="empty">'+ICON.flag+'<p>まだ間違いはありません。学習画面で答えをはがし、間違えた語を左にスワイプするとここに集まります。</p></div>';
+    return;
+  }
+  app.innerHTML =
+    '<div class="chips" role="group" aria-label="プリントで絞り込む">'+chips+'</div>'+
+    '<section class="card"><h2>間違えた語だけを確認</h2>'+
+      '<p class="cap" style="margin:0 0 12px">間違えた語だけが隠れています。タップで答えを見て、覚えたら右にスワイプすると一覧から外れます。</p>'+
+      '<button type="button" class="btn tonal" data-act="rreset">'+ICON.refresh+'かくし直す</button></section>'+
+    '<article class="sheet">'+(out||'<p class="cap">このプリントに間違いはありません。</p>')+'</article>';
+}
+function render(){
+  document.getElementById("nav-study").setAttribute("aria-current", st.tab==="study"?"page":"false");
+  document.getElementById("nav-review").setAttribute("aria-current", st.tab==="review"?"page":"false");
+  if(st.tab==="study") renderStudy(); else renderReview();
+  paintBadge();
+}
+function paintBadge(){
+  var b = document.getElementById("badge"), n = st.wrong.length;
+  b.hidden = !n; b.textContent = n>99 ? "99+" : n;
+}
+
+/* ---------- スナックバー ---------- */
+var snack = document.getElementById("snack"), snackMsg = document.getElementById("snack-msg"), snackAct = document.getElementById("snack-act"), snackTimer = null, snackFn = null;
+function toast(msg, undo){
+  snackMsg.textContent = msg; snackFn = undo || null; snackAct.hidden = !undo; snack.hidden = false;
+  clearTimeout(snackTimer); snackTimer = setTimeout(function(){ snack.hidden = true; }, 4500);
+}
+snackAct.addEventListener("click", function(){ var f = snackFn; snack.hidden = true; snackFn = null; if(f) f(); });
+function short(s){ return s.length>12 ? s.slice(0,12)+"…" : s; }
+
+/* ---------- 操作 ---------- */
+function reveal(el){
+  var id = el.dataset.id, mode = app.dataset.mode;
+  (mode==="study"?opened:rOpened).add(id);
+  el.classList.add("open","peel");
+  el.setAttribute("aria-label", TERM[id].s+"。左矢印キーで間違いに保存、右矢印キーで取り消し");
+  var done = function(){ el.classList.remove("peel"); };
+  el.addEventListener("animationend", done, {once:true});
+  setTimeout(done, 700);
+  if(mode==="study") paintStats();
+}
+function addWrong(id, el){
+  if(st.wrong.indexOf(id)>=0){ toast("「"+short(TERM[id].s)+"」はすでに間違いに保存されています"); return; }
+  st.wrong.push(id); save(); paintBadge();
+  if(el) el.classList.add("wrong");
+  paintStats();
+  toast("「"+short(TERM[id].s)+"」を間違いに保存しました", function(){ removeWrong(id, true); });
+}
+function removeWrong(id, silent){
+  var i = st.wrong.indexOf(id);
+  if(i<0){ if(!silent) toast("「"+short(TERM[id].s)+"」は間違いに入っていません"); return; }
+  st.wrong.splice(i,1); save(); paintBadge();
+  if(app.dataset.mode==="review"){
+    var y = window.scrollY; renderReview(); window.scrollTo(0,y);
+    if(!silent) toast("「"+short(TERM[id].s)+"」を覚えた語にしました", function(){ restoreWrong(id); });
+  }else{
+    var el = app.querySelector('.t[data-id="'+id+'"]'); if(el) el.classList.remove("wrong");
+    paintStats();
+    if(!silent) toast("「"+short(TERM[id].s)+"」を間違いから外しました", function(){ restoreWrong(id); });
+  }
+  if(silent) toast("取り消しました");
+}
+function restoreWrong(id){
+  if(st.wrong.indexOf(id)<0){ st.wrong.push(id); save(); paintBadge(); }
+  var y = window.scrollY;
+  if(app.dataset.mode==="review") renderReview(); else { var el = app.querySelector('.t[data-id="'+id+'"]'); if(el) el.classList.add("wrong"); paintStats(); }
+  window.scrollTo(0,y);
+}
+function onSwipe(el, dir){
+  var id = el.dataset.id, mode = app.dataset.mode;
+  if(dir==="l"){
+    if(mode==="study") addWrong(id, el); else toast("覚えたら右にスワイプすると、この一覧から外れます");
+  }else{
+    removeWrong(id, false);
+  }
+}
+
+app.addEventListener("click", function(e){
+  var t = e.target.closest(".t");
+  if(t && !t.classList.contains("open")){ reveal(t); return; }
+  var b = e.target.closest("[data-unit]");
+  if(b){ st.unit = +b.dataset.unit; save(); render(); window.scrollTo(0,0); return; }
+  b = e.target.closest("[data-runit]");
+  if(b){ st.rUnit = +b.dataset.runit; save(); rOpened.clear(); render(); return; }
+  b = e.target.closest("[data-lv]");
+  if(b){ st.level = +b.dataset.lv; save(); render(); return; }
+  b = e.target.closest("[data-act]");
+  if(b){
+    var a = b.dataset.act;
+    if(a==="closeHint"){ st.hintClosed = true; save(); render(); }
+    if(a==="reset"){ UNITS[st.unit].lines.forEach(function(L){ L.parts.forEach(function(p){ if(p.term) opened.delete(p.term.id); }); }); render(); window.scrollTo(0,0); toast("すべて隠し直しました"); }
+    if(a==="rreset"){ rOpened.clear(); render(); toast("すべて隠し直しました"); }
+  }
+});
+app.addEventListener("keydown", function(e){
+  var t = e.target.closest && e.target.closest(".t"); if(!t) return;
+  if(!t.classList.contains("open")){
+    if(e.key==="Enter" || e.key===" "){ e.preventDefault(); reveal(t); }
+  }else{
+    if(e.key==="ArrowLeft"){ e.preventDefault(); onSwipe(t,"l"); }
+    if(e.key==="ArrowRight"){ e.preventDefault(); onSwipe(t,"r"); }
+  }
+});
+
+/* スワイプ（はがした語だけが対象） */
+var drag = null;
+app.addEventListener("pointerdown", function(e){
+  var el = e.target.closest(".t.open"); if(!el) return;
+  drag = {el:el, x:e.clientX, y:e.clientY, dx:0, active:false, id:e.pointerId};
+});
+app.addEventListener("pointermove", function(e){
+  if(!drag || e.pointerId!==drag.id) return;
+  var dx = e.clientX-drag.x, dy = e.clientY-drag.y;
+  if(!drag.active){
+    if(Math.abs(dx)>8 && Math.abs(dx)>Math.abs(dy)*1.2){
+      drag.active = true;
+      try{ drag.el.setPointerCapture(e.pointerId); }catch(_){}
+      drag.el.classList.add("drag");
+    }else if(Math.abs(dy)>10){ drag = null; return; }
+  }
+  if(drag.active){
+    drag.dx = dx;
+    drag.el.style.transform = "translateX("+Math.max(-84,Math.min(84,dx))+"px)";
+    drag.el.classList.toggle("to-l", dx<-40);
+    drag.el.classList.toggle("to-r", dx>40);
+  }
+});
+function endDrag(e){
+  if(!drag || e.pointerId!==drag.id) return;
+  var d = drag; drag = null;
+  d.el.classList.remove("drag","to-l","to-r"); d.el.style.transform = "";
+  if(d.active){ if(d.dx<-40) onSwipe(d.el,"l"); else if(d.dx>40) onSwipe(d.el,"r"); }
+}
+app.addEventListener("pointerup", endDrag);
+app.addEventListener("pointercancel", endDrag);
+
+document.getElementById("nav-study").addEventListener("click", function(){ st.tab="study"; save(); render(); window.scrollTo(0,0); });
+document.getElementById("nav-review").addEventListener("click", function(){ st.tab="review"; save(); rOpened.clear(); render(); window.scrollTo(0,0); });
+
+render();
+})();
+</script>
+
+</body></html>
